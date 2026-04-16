@@ -52,7 +52,7 @@
 
 <script setup>
 import { ref, reactive, onMounted } from 'vue'
-import { getBlogs, deleteBlog, publishBlog as publishBlogService } from '../data/mockData'
+import { getBlogs, deleteBlog as deleteBlogService, publishBlog as publishBlogService } from '../data/mockData'
 
 const blogs = ref([])
 const showDeleteModal = ref(false)
@@ -90,7 +90,7 @@ const closeDeleteModal = () => {
 
 const deleteBlog = async () => {
   if (blogToDelete.value) {
-    const result = await deleteBlog(blogToDelete.value.id)
+    const result = await deleteBlogService(blogToDelete.value.id)
     if (result.success) {
       showToast('博客删除成功')
       closeDeleteModal()
