@@ -52,11 +52,9 @@
 
 <script setup>
 import { ref, reactive, onMounted } from 'vue'
-import { useRouter } from 'vue-router'
 import { getBlogs, deleteBlog, publishBlog as publishBlogService } from '../data/mockData'
 
 const blogs = ref([])
-const router = useRouter()
 const showDeleteModal = ref(false)
 const blogToDelete = ref(null)
 

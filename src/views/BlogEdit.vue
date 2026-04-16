@@ -101,11 +101,10 @@
 
 <script setup>
 import { ref, reactive, computed, onMounted, watch } from 'vue'
-import { useRoute, useRouter, routerLink } from 'vue-router'
+import { useRoute } from 'vue-router'
 import { getBlogById, createBlog, updateBlog } from '../data/mockData'
 
 const route = useRoute()
-const router = useRouter()
 
 const isEdit = computed(() => !!route.params.id)
 const tagsInput = ref('')
